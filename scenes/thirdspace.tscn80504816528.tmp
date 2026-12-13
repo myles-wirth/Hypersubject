@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://coq742n7qdf3k"]
+
+[ext_resource type="Script" uid="uid://br2o8sbr8i40w" path="res://third_space.gd" id="1_qm0c2"]
+
+[node name="thirdspace" type="Node2D" unique_id=513958046]
+script = ExtResource("1_qm0c2")

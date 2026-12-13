@@ -1,0 +1,528 @@
+[gd_scene format=3 uid="uid://cxmb4lcw13fy1"]
+
+[ext_resource type="Texture2D" uid="uid://1y8bqw4tot5w" path="res://sprites/meeple_0000.png" id="2_c7jhf"]
+[ext_resource type="SpriteFrames" uid="uid://ch6jeu8ehdqj7" path="res://sprites/human_child.tres" id="2_oxdja"]
+[ext_resource type="Texture2D" uid="uid://dg3v16w7p61tv" path="res://sprites/meeple_0002.png" id="3_u0vvy"]
+[ext_resource type="Texture2D" uid="uid://c5iw802a7d7hb" path="res://sprites/meeple_0004.png" id="4_oxdja"]
+[ext_resource type="Texture2D" uid="uid://bvokwqivlvj33" path="res://sprites/meeple_0008.png" id="5_lqsuu"]
+[ext_resource type="Texture2D" uid="uid://cy8m24tg6pjjj" path="res://sprites/meeple_0010.png" id="6_brk74"]
+[ext_resource type="AudioStream" uid="uid://dlcmcl3hit8t5" path="res://sound/wood1.mp3" id="7_u0vvy"]
+
+[sub_resource type="GDScript" id="GDScript_u0vvy"]
+script/source = "extends Node2D
+class_name Human
+var class_name_str = \"Human\"
+var selfname
+
+#hookup
+var control
+var scan_area
+var personal_space
+var audio
+
+#visuals
+var sprite
+var sprite_frame
+@export var spr_scale := .1
+var facing := 1
+var spr_child = preload(\"res://sprites/human_child.tres\")
+var spr_adult = preload(\"res://sprites/human_adult.tres\")
+#sound
+var human_sounds = [ preload(\"res://sound/wood1.mp3\"), preload(\"res://sound/wood2.mp3\") ]
+var sound_index = 0
+
+#movement
+@export var speed : float = 1
+@export var distance := 0
+var dist_travelled := 0
+var direction : Vector2
+@export var move_min : int = 30
+@export var move_max : int = 50 #(+move_min)
+
+
+#state
+enum State {Update, Idle, Wander, Approach, Communicate, Death}
+var state_str = [\"Update\", \"Idle\", \"Wander\", \"Approach\", \"Communicate\", \"Death\"]
+var state_counter = randi_range(0,50)
+var state_timeout = 2
+var current_state = State.Idle
+var prev_state = -1;
+var next_state = -1;
+
+#communication
+var is_communicating : bool = false
+var comm_counter : float = 0
+var comm_cooldown : float = 5
+var comm_partner
+var noise = 200
+var third_space = null
+
+#ontology
+var ontology
+
+#lifetime
+var age : int = 0
+var age_counter = 0
+var year_length = 10
+var is_baby : bool = false
+var child_chance = 5
+var death_chance = -50
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	control = get_node(\"../../Camera2D/Control\")
+	control.new_selection.connect(is_selected_object)
+	#hookup
+	scan_area = find_child(\"ScanArea\")
+	personal_space = find_child(\"PersonalSpace\")
+	sprite = find_child(\"AnimatedSprite2D\")
+	sprite_frame = sprite.find_child(\"AnimatedSprite2D\")
+
+	audio = find_child(\"AudioStreamPlayer\")
+	ontology = get_node(\"ontology\")
+	ontology.visible = false
+	build_ontology(ontology)
+	pass # Replace with function body.
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	#if is_communicating: sprite.set_modulate(Color.RED)
+	#else: sprite.set_modulate(Color.WHITE)
+	ontology.position = Vector2(0,-86) + (3 * Vector2(0, sin(state_counter)))
+	
+	#counter updates
+	state_counter += delta
+	age_counter += delta
+	if is_communicating != true: comm_counter += delta
+	
+	if comm_partner != null and comm_partner is Place and is_communicating == false:
+		next_state = State.Communicate
+	
+	if age_counter > year_length:
+		birthday()
+		age_counter = 0
+	
+	#visual updates
+	sprite.scale.x = facing*spr_scale
+	z_index = clamp(1 + position.y,1,3999)
+
+	prev_state = current_state
+	
+	if next_state != -1:
+		#print(selfname, \" goes from \", state_str[current_state], \" to \", state_str[next_state])
+		pass
+
+	#state transitions
+	match next_state:
+		State.Update:
+			current_state = State.Update
+			is_communicating = false
+			state_counter = 0
+			state_timeout = randi() % 5
+			dist_travelled = 0
+			
+		State.Idle:
+			current_state = State.Idle
+			sprite.play(\"idle\")
+
+		State.Wander:
+			current_state = State.Wander
+			sprite.play(\"walk\")
+
+		State.Approach:
+			current_state = State.Approach
+			is_communicating = true
+			personal_space.set_enabled(true)
+			sprite.play(\"walk\")
+		
+		State.Communicate:
+			current_state = State.Communicate
+			is_communicating = true
+			if third_space == null and is_instance_valid(comm_partner) == true:
+				request_third_space.emit(self, comm_partner)
+			sound_index = randi() % 2
+			audio.set_stream(human_sounds[sound_index])
+			audio.play()
+			if comm_partner is Human:
+				sprite.play(\"walk\")
+			else:
+				sprite.play(\"idle\")
+
+		State.Death:
+			current_state = State.Death
+			is_communicating = true
+			sprite.play(\"idle\")
+	next_state = -1
+	sprite.modulate = Color.WHITE
+	#state-based behavior
+	match current_state:
+		State.Update:
+			next_state = State.Idle
+			if comm_counter > comm_cooldown:
+				var scan = scan_for_humans(scan_area)
+				if scan != null: 
+					var comm_target = scan.get_parent()
+					if comm_target.is_communicating == false and comm_target != self:
+						comm_partner = comm_target
+						approach_partner.emit(comm_target,self)
+						next_state = State.Approach
+						pass
+			if next_state != State.Approach:
+				if prev_state == State.Idle:
+					var viable_destination = false
+					while viable_destination == false:
+						direction = random_direction.call()
+						distance  = randi() % move_min + move_max
+						var new_dest = position + (distance*direction)
+						var dest_check = RayCast2D.new()
+						viable_destination = check_destination(new_dest,dest_check)
+						if viable_destination == true:
+							if dest_check.position.x < position.x:
+								facing = -1
+							else: facing = 1 
+							sprite.scale.x = facing*spr_scale
+						dest_check.free()
+					next_state = State.Wander
+					pass
+				
+		State.Idle:
+			if state_counter > state_timeout:
+				next_state = State.Update
+			pass
+
+		State.Wander:
+			position += speed*direction
+			dist_travelled += speed
+			if state_counter > state_timeout:
+				next_state = State.Update
+			if dist_travelled >= distance:
+				next_state = State.Update
+			pass
+			
+		State.Approach:
+			if is_instance_valid(comm_partner) == false:
+				personal_space.set_enabled(false)
+				end_communication()
+				#print(\"Communication Aborted \", third_space, comm_partner)
+			else:
+				direction = position.direction_to(comm_partner.position)
+				position += speed*direction
+				for i in personal_space.get_collision_count():
+					if personal_space.get_collider(i).get_owner() == comm_partner:
+						next_state = State.Communicate
+
+		State.Communicate:
+			if comm_partner is Place:
+				sprite.modulate = Color.RED
+			if third_space == null or is_instance_valid(comm_partner) == false:
+				end_communication()
+				next_state = State.Update
+			
+		State.Death:
+			if third_space != null:
+				print(\"communicaiton ended due to death of \", self)
+				third_space.queue_free()
+			sprite.modulate += modulate.lerp(Color(.005,.005,.005,-.01), .995)
+			if sprite.modulate.a <= 0: queue_free()
+
+	pass
+	
+func random_direction():
+		var move_x = randi_range(-10,10)
+		var move_y = randi_range(-10,10)
+		var dir = Vector2(move_x,move_y).normalized()
+		return dir
+
+signal request_third_space(self_id, comm_partner)
+
+func end_communication():
+	third_space = null;
+	comm_partner = null;
+	is_communicating = false
+	comm_counter = 0
+	pass
+
+
+func check_destination(new_dest,RayCast):
+	var dest_check = RayCast
+	dest_check.position = new_dest
+	add_sibling(dest_check)
+	dest_check.target_position = Vector2(0,0)
+	dest_check.collide_with_areas = true
+	dest_check.collide_with_bodies = true
+	dest_check.hit_from_inside = true
+	dest_check.force_raycast_update()
+	return dest_check.is_colliding()
+
+func random_ontology(ontology_node):
+	for i in 9:
+		var r :float = randi() & 255
+		var g :float = randi() & 255
+		var b :float = randi() & 255
+		var color = Color(r/256,g/256,b/256,1)
+		ontology_node.get_child(i).set_color(color)
+	pass
+	
+func mono_ontology(ontology_node):
+	for i in 9:
+		var color = Color(1,0,0,1)
+		ontology_node.get_child(i).set_color(color)
+	pass
+
+func build_ontology(ontology_node):
+	for i in 9:
+		var color = Color(1,1,1,0)
+		ontology_node.get_child(i).set_color(color)
+	pass
+
+func build_ontology_from_color_array(ontology_node,array):
+	for i in 9:
+		var index = randi() % array.size
+		var color = array[index]
+		ontology_node.get_child(i).set_color(color)
+	pass
+
+
+	
+func scan_for_humans(scan_area):
+	var output = null
+	scan_area.set_enabled(true)
+	scan_area.force_shapecast_update()
+	if scan_area.get_collision_count() > 1:
+		output = scan_area.get_collider(1)
+	scan_area.set_enabled(false)
+	return output
+	
+func is_selected_object(selected_object):
+	if selected_object == self:
+		sprite_frame.set_visible(true)
+		ontology.set_visible(true)
+	else: 
+		sprite_frame.set_visible(false)
+		if !is_communicating:
+			ontology.set_visible(false)
+	pass
+
+signal approach_partner(target_id, emitter_id)
+
+func is_approached(approached_target,initiator):
+	if approached_target == self and self != initiator:
+		comm_partner = initiator
+		third_space = initiator.third_space
+		next_state = State.Approach
+	pass
+
+signal have_baby(obj_id)
+
+func birthday():
+	age += 1
+	if age < 16:
+		is_baby = true
+		sprite.sprite_frames = spr_child
+		spr_scale += .004
+		sprite.scale = Vector2(spr_scale,spr_scale)
+	if age >= 16:
+		is_baby = false
+		noise = 80
+		sprite.sprite_frames = spr_adult
+		spr_scale = .1
+		sprite.scale = Vector2(spr_scale,spr_scale)
+	if age >= 20 and age < 50:
+		var partner = scan_for_humans(scan_area)
+		if partner != null:
+			if partner.get_parent().age >= 20:
+				var child_roll = randi() % 100
+				if child_roll < child_chance:
+					have_baby.emit(self)
+					print(\"BABY\")
+	if age > 50:
+		speed = speed * .95
+		sprite.speed_scale = sprite.speed_scale * .95
+		var death_roll = randi() % 100
+		if death_roll < death_chance + age:
+			if is_communicating == true:
+				death_chance = 100
+			else:
+				print(\"DEATH\")
+				next_state = State.Death
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcw7r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_c7jhf")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("4_oxdja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u0vvy")
+}, {
+"duration": 0.5,
+"texture": ExtResource("5_lqsuu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_brk74")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vcw7r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c7jhf"]
+radius = 0.005
+height = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vfuwp"]
+
+[node name="human" type="Node2D" unique_id=1852388749]
+z_index = 1
+z_as_relative = false
+script = SubResource("GDScript_u0vvy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375604297]
+position = Vector2(0, -20)
+scale = Vector2(0.1, 0.1)
+sprite_frames = ExtResource("2_oxdja")
+animation = &"idle"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=1939298365]
+visible = false
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+show_behind_parent = true
+position = Vector2(0, 25)
+scale = Vector2(1.3, 1.2)
+sprite_frames = SubResource("SpriteFrames_vcw7r")
+animation = &"idle"
+
+[node name="MouseCollider" type="StaticBody2D" parent="AnimatedSprite2D" unique_id=308531383]
+visible = false
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/MouseCollider" unique_id=1477218144]
+visible = false
+position = Vector2(0, -20.525)
+scale = Vector2(19.735, 16.64)
+shape = SubResource("CapsuleShape2D_vcw7r")
+
+[node name="ontology" type="Node2D" parent="." unique_id=2099791928]
+position = Vector2(0, -86.74)
+rotation = 0.7853982
+scale = Vector2(4, 4)
+
+[node name="ont" type="Polygon2D" parent="ontology" unique_id=1333520920]
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont" unique_id=546351111]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont2" type="Polygon2D" parent="ontology" unique_id=143700691]
+position = Vector2(2, 3.5180187e-07)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont2" unique_id=233929301]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont3" type="Polygon2D" parent="ontology" unique_id=1993907334]
+position = Vector2(4, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont3" unique_id=131025047]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont4" type="Polygon2D" parent="ontology" unique_id=267460396]
+position = Vector2(0, 2)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont4" unique_id=730166622]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont5" type="Polygon2D" parent="ontology" unique_id=938811393]
+position = Vector2(2, 2)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont5" unique_id=1208916879]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont6" type="Polygon2D" parent="ontology" unique_id=547906766]
+position = Vector2(4, 2)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont6" unique_id=1460416082]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont7" type="Polygon2D" parent="ontology" unique_id=673348969]
+position = Vector2(0, 4)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont7" unique_id=1340470801]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont8" type="Polygon2D" parent="ontology" unique_id=814559015]
+position = Vector2(2, 4)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont8" unique_id=595508268]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont9" type="Polygon2D" parent="ontology" unique_id=62138256]
+position = Vector2(4, 4)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont9" unique_id=2135512419]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="backdrop" type="Polygon2D" parent="ontology" unique_id=380921923]
+show_behind_parent = true
+color = Color(1, 1, 1, 0.5647059)
+polygon = PackedVector2Array(-1.3394623, -1.3394623, 5.327545, -1.3394623, 5.327544, 5.327544, -1.3394623, 5.327545)
+
+[node name="ScanCollider" type="StaticBody2D" parent="." unique_id=264968824]
+visible = false
+collision_layer = 3
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScanCollider" unique_id=1819795805]
+position = Vector2(0, -0.55)
+shape = SubResource("CapsuleShape2D_c7jhf")
+
+[node name="ScanArea" type="ShapeCast2D" parent="." unique_id=2130744146]
+visible = false
+modulate = Color(1, 1, 1, 0.1764706)
+scale = Vector2(15, 15)
+enabled = false
+shape = SubResource("CircleShape2D_vfuwp")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="PersonalSpace" type="ShapeCast2D" parent="." unique_id=321454617]
+visible = false
+modulate = Color(1, 1, 1, 0.1764706)
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_vfuwp")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=477796857]
+stream = ExtResource("7_u0vvy")
+volume_db = -10.0
+pitch_scale = 1.2

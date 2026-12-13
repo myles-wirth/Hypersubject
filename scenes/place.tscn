@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b6yplqscyikwy"]
+
+[ext_resource type="Script" uid="uid://bh6bg0was6bte" path="res://scripts/place.gd" id="1_k62pt"]
+[ext_resource type="Script" uid="uid://bfxa0mhsyvdvq" path="res://scripts/object_audio.gd" id="2_5c4eq"]
+[ext_resource type="Texture2D" uid="uid://dqgplsj4eegur" path="res://sprites/texture.jpg" id="2_5ow0v"]
+[ext_resource type="Script" uid="uid://6vu0nx613teu" path="res://scenes/sprite_2d.gd" id="3_bx3fn"]
+
+[node name="place" type="Node2D" unique_id=1813227445]
+script = ExtResource("1_k62pt")
+
+[node name="ontology" type="Polygon2D" parent="." unique_id=1210479088]
+modulate = Color(0.9, 0.9, 0.9, 1)
+clip_children = 2
+color = Color(0.19548303, 0.57678944, 0.19142392, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ontology" unique_id=681914407]
+modulate = Color(1.5660995, 1.7085942, 2.3409142, 0.078431375)
+position = Vector2(80.00001, 30.000004)
+rotation = -1.9355701
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_5ow0v")
+script = ExtResource("3_bx3fn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=646096594]
+visible = false
+collision_layer = 19
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=799809922]
+visible = false
+
+[node name="ScanArea" type="ShapeCast2D" parent="." unique_id=1656281235]
+visible = false
+target_position = Vector2(0, 0)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1823368572]
+script = ExtResource("2_5c4eq")

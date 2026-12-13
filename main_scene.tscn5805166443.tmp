@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dp8egh6af45u5"]
+
+[ext_resource type="Script" uid="uid://cy7ldwvk5ksx3" path="res://main_scene.gd" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://e6xpqfcxlpn8" path="res://control.gd" id="2_gyfs4"]
+[ext_resource type="Script" uid="uid://y88fo1ssxwd" path="res://camera_2d.gd" id="3_gyfs4"]
+[ext_resource type="Texture2D" uid="uid://1y8bqw4tot5w" path="res://sprites/meeple_0000.png" id="4_d5x1h"]
+[ext_resource type="Script" uid="uid://b11u70et8f4j8" path="res://margin_container.gd" id="4_hq1ik"]
+[ext_resource type="Texture2D" uid="uid://c36pppg81vsdc" path="res://13d31873-226a-47af-bacc-09be060b2e98.png" id="5_8mm7a"]
+[ext_resource type="AudioStream" uid="uid://dlcmcl3hit8t5" path="res://sound/wood1.mp3" id="7_nfk4m"]
+
+[node name="Scene" type="Node2D" unique_id=1543052998]
+script = ExtResource("1_2c62f")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1163229152]
+position = Vector2(580, 330)
+script = ExtResource("3_gyfs4")
+camera_speed = 7
+
+[node name="Control" type="Control" parent="Camera2D" unique_id=1455768097]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -580.0
+offset_top = -330.0
+offset_right = 573.0
+offset_bottom = 322.0
+script = ExtResource("2_gyfs4")
+
+[node name="Panel" type="Panel" parent="Camera2D/Control" unique_id=740848258]
+z_index = 4000
+layout_mode = 0
+offset_left = 868.0
+offset_top = 26.0
+offset_right = 1134.0
+offset_bottom = 617.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Camera2D/Control/Panel" unique_id=701262975]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+script = ExtResource("4_hq1ik")
+
+[node name="VSplitContainer" type="VSplitContainer" parent="Camera2D/Control/Panel/MarginContainer" unique_id=693301686]
+layout_mode = 2
+size_flags_vertical = 0
+split_offsets = PackedInt32Array(23, 135)
+split_offset = 23
+
+[node name="Label" type="Label" parent="Camera2D/Control/Panel/MarginContainer/VSplitContainer" unique_id=1903644900]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Test"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Camera2D/Control/Panel/MarginContainer/VSplitContainer" unique_id=75133428]
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/Control/Panel/MarginContainer/VSplitContainer/AspectRatioContainer" unique_id=560661085]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4_d5x1h")
+expand_mode = 4
+stretch_mode = 4
+flip_h = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Camera2D/Control/Panel/MarginContainer/VSplitContainer" unique_id=1848211725]
+visible = false
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Camera2D/Control/Panel/MarginContainer/VSplitContainer" unique_id=187379362]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Test Button"
+icon = ExtResource("5_8mm7a")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Camera2D/Control" unique_id=371110263]
+stream = ExtResource("7_nfk4m")
+
+[node name="humans" type="Node" parent="." unique_id=118558561]
+
+[node name="places" type="Node" parent="." unique_id=148855427]

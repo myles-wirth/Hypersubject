@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b6yplqscyikwy"]
+
+[ext_resource type="Script" uid="uid://bh6bg0was6bte" path="res://place.gd" id="1_k62pt"]
+
+[node name="place" type="Node2D" unique_id=1813227445]
+script = ExtResource("1_k62pt")
+r = 255.0
+g = 241.5
+b = 109.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=646096594]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=799809922]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1709392035]
+position = Vector2(-6, -10)
+color = Color(0.19548303, 0.57678944, 0.19142392, 1)

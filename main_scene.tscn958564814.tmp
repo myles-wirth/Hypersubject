@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dp8egh6af45u5"]
+
+[ext_resource type="Script" uid="uid://cy7ldwvk5ksx3" path="res://main_scene.gd" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://dctdjh3lu2u38" path="res://scripts/human.gd" id="2_2c62f"]
+[ext_resource type="Script" uid="uid://y88fo1ssxwd" path="res://camera_2d.gd" id="3_gyfs4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vcw7r"]
+
+[node name="Scene" type="Node2D" unique_id=1543052998]
+script = ExtResource("1_2c62f")
+
+[node name="human" type="Node2D" parent="." unique_id=287894415]
+z_index = 1
+z_as_relative = false
+position = Vector2(820, 524)
+script = ExtResource("2_2c62f")
+
+[node name="ontology" type="Node2D" parent="human" unique_id=1836718813]
+position = Vector2(0, 0.09)
+rotation = 6.2831855
+scale = Vector2(2, 1.986502)
+
+[node name="ont1" type="Polygon2D" parent="human/ontology" unique_id=1803913523]
+position = Vector2(0.25, 78.25)
+scale = Vector2(12.340528, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont2" type="Polygon2D" parent="human/ontology" unique_id=1861811795]
+position = Vector2(-11.75, 90.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont3" type="Polygon2D" parent="human/ontology" unique_id=815596465]
+position = Vector2(12.25, 90.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont4" type="Polygon2D" parent="human/ontology" unique_id=311474855]
+position = Vector2(-23.75, 102.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont5" type="Polygon2D" parent="human/ontology" unique_id=878149113]
+position = Vector2(0.25, 102.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont6" type="Polygon2D" parent="human/ontology" unique_id=1688557437]
+position = Vector2(24.25, 102.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont7" type="Polygon2D" parent="human/ontology" unique_id=1482241870]
+position = Vector2(-11.75, 114.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont8" type="Polygon2D" parent="human/ontology" unique_id=995107624]
+position = Vector2(12.25, 114.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont9" type="Polygon2D" parent="human/ontology" unique_id=1064718374]
+position = Vector2(0.25, 126.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="Polygon2D" type="Polygon2D" parent="human" unique_id=587024386]
+position = Vector2(0, 37)
+scale = Vector2(35.722008, 27.17728)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, -1, -1, 0, -1, 1, 0, 2, 1, 1, 1, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="human" unique_id=994633142]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="human/StaticBody2D" unique_id=2078553168]
+scale = Vector2(1e-05, 1e-05)
+shape = SubResource("CircleShape2D_vcw7r")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1163229152]
+script = ExtResource("3_gyfs4")

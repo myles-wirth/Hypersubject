@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://cxmb4lcw13fy1"]
+
+[ext_resource type="Script" uid="uid://dctdjh3lu2u38" path="res://scripts/human.gd" id="1_oxdja"]
+[ext_resource type="Texture2D" uid="uid://1y8bqw4tot5w" path="res://sprites/meeple_0000.png" id="2_c7jhf"]
+[ext_resource type="SpriteFrames" uid="uid://ch6jeu8ehdqj7" path="res://sprites/human_child.tres" id="2_oxdja"]
+[ext_resource type="Texture2D" uid="uid://dg3v16w7p61tv" path="res://sprites/meeple_0002.png" id="3_u0vvy"]
+[ext_resource type="Texture2D" uid="uid://c5iw802a7d7hb" path="res://sprites/meeple_0004.png" id="4_oxdja"]
+[ext_resource type="Texture2D" uid="uid://bvokwqivlvj33" path="res://sprites/meeple_0008.png" id="5_lqsuu"]
+[ext_resource type="Texture2D" uid="uid://cy8m24tg6pjjj" path="res://sprites/meeple_0010.png" id="6_brk74"]
+[ext_resource type="AudioStream" uid="uid://dlcmcl3hit8t5" path="res://sound/wood1.mp3" id="7_u0vvy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcw7r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_c7jhf")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("4_oxdja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u0vvy")
+}, {
+"duration": 0.5,
+"texture": ExtResource("5_lqsuu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_brk74")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vcw7r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c7jhf"]
+radius = 0.005
+height = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vfuwp"]
+
+[node name="human" type="Node2D" unique_id=1852388749]
+z_index = 1
+z_as_relative = false
+script = ExtResource("1_oxdja")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375604297]
+position = Vector2(0, -20)
+scale = Vector2(0.1, 0.1)
+sprite_frames = ExtResource("2_oxdja")
+animation = &"idle"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=1939298365]
+visible = false
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+show_behind_parent = true
+position = Vector2(0, 25)
+scale = Vector2(1.3, 1.2)
+sprite_frames = SubResource("SpriteFrames_vcw7r")
+animation = &"idle"
+
+[node name="MouseCollider" type="StaticBody2D" parent="AnimatedSprite2D" unique_id=308531383]
+visible = false
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/MouseCollider" unique_id=1477218144]
+visible = false
+position = Vector2(0, -20.525)
+scale = Vector2(19.735, 16.64)
+shape = SubResource("CapsuleShape2D_vcw7r")
+
+[node name="ontology" type="Node2D" parent="." unique_id=2099791928]
+position = Vector2(0, -86.74)
+rotation = 0.7853982
+scale = Vector2(4, 4)
+
+[node name="ont" type="Polygon2D" parent="ontology" unique_id=1333520920]
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont" unique_id=546351111]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont2" type="Polygon2D" parent="ontology" unique_id=143700691]
+position = Vector2(2, 3.5180187e-07)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont2" unique_id=233929301]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont3" type="Polygon2D" parent="ontology" unique_id=1993907334]
+position = Vector2(4, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont3" unique_id=131025047]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont4" type="Polygon2D" parent="ontology" unique_id=267460396]
+position = Vector2(0, 2)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont4" unique_id=730166622]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont5" type="Polygon2D" parent="ontology" unique_id=938811393]
+position = Vector2(2, 2)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont5" unique_id=1208916879]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont6" type="Polygon2D" parent="ontology" unique_id=547906766]
+position = Vector2(4, 2)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont6" unique_id=1460416082]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont7" type="Polygon2D" parent="ontology" unique_id=673348969]
+position = Vector2(0, 4)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont7" unique_id=1340470801]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont8" type="Polygon2D" parent="ontology" unique_id=814559015]
+position = Vector2(2, 4)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont8" unique_id=595508268]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont9" type="Polygon2D" parent="ontology" unique_id=62138256]
+position = Vector2(4, 4)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="ont_flash" type="Polygon2D" parent="ontology/ont9" unique_id=2135512419]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="backdrop" type="Polygon2D" parent="ontology" unique_id=380921923]
+show_behind_parent = true
+color = Color(1, 1, 1, 0.5647059)
+polygon = PackedVector2Array(-1.3394623, -1.3394623, 5.327545, -1.3394623, 5.327544, 5.327544, -1.3394623, 5.327545)
+
+[node name="ScanCollider" type="StaticBody2D" parent="." unique_id=264968824]
+visible = false
+collision_layer = 3
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScanCollider" unique_id=1819795805]
+position = Vector2(0, -0.55)
+shape = SubResource("CapsuleShape2D_c7jhf")
+
+[node name="ScanArea" type="ShapeCast2D" parent="." unique_id=2130744146]
+visible = false
+modulate = Color(1, 1, 1, 0.1764706)
+scale = Vector2(15, 15)
+enabled = false
+shape = SubResource("CircleShape2D_vfuwp")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="PersonalSpace" type="ShapeCast2D" parent="." unique_id=321454617]
+visible = false
+modulate = Color(1, 1, 1, 0.1764706)
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_vfuwp")
+target_position = Vector2(0, 0)
+collision_mask = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=477796857]
+stream = ExtResource("7_u0vvy")
+volume_db = -10.0
+pitch_scale = 1.2

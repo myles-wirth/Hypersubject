@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dg6o33x4p4r6c"]
+
+[ext_resource type="Script" uid="uid://bjyy4mp6hu05r" path="res://scripts/move.gd" id="1_qnoom"]
+
+[node name="move" type="Node2D" unique_id=975276326]
+script = ExtResource("1_qnoom")

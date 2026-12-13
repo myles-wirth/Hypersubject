@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cxmb4lcw13fy1"]
+
+[ext_resource type="Script" uid="uid://dctdjh3lu2u38" path="res://scripts/human.gd" id="1_11jcu"]
+[ext_resource type="Texture2D" uid="uid://1y8bqw4tot5w" path="res://sprites/meeple_0000.png" id="2_c7jhf"]
+[ext_resource type="Texture2D" uid="uid://dg3v16w7p61tv" path="res://sprites/meeple_0002.png" id="3_u0vvy"]
+[ext_resource type="Texture2D" uid="uid://c5iw802a7d7hb" path="res://sprites/meeple_0004.png" id="4_oxdja"]
+[ext_resource type="Texture2D" uid="uid://bvokwqivlvj33" path="res://sprites/meeple_0008.png" id="5_lqsuu"]
+[ext_resource type="Texture2D" uid="uid://cy8m24tg6pjjj" path="res://sprites/meeple_0010.png" id="6_brk74"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vcw7r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcw7r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_c7jhf")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("4_oxdja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u0vvy")
+}, {
+"duration": 0.5,
+"texture": ExtResource("5_lqsuu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_brk74")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[node name="human" type="Node2D" unique_id=1852388749]
+z_index = 1
+z_as_relative = false
+script = ExtResource("1_11jcu")
+
+[node name="ontology" type="Node2D" parent="." unique_id=2099791928]
+position = Vector2(0, -39.91)
+rotation = 6.2831855
+scale = Vector2(2, 1.986502)
+
+[node name="ont1" type="Polygon2D" parent="ontology" unique_id=1333520920]
+position = Vector2(0.25, 78.25)
+scale = Vector2(12.340528, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont2" type="Polygon2D" parent="ontology" unique_id=1389298972]
+position = Vector2(-11.75, 90.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont3" type="Polygon2D" parent="ontology" unique_id=860291629]
+position = Vector2(12.25, 90.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont4" type="Polygon2D" parent="ontology" unique_id=952913691]
+position = Vector2(-23.75, 102.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont5" type="Polygon2D" parent="ontology" unique_id=891384193]
+position = Vector2(0.25, 102.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont6" type="Polygon2D" parent="ontology" unique_id=2084512283]
+position = Vector2(24.25, 102.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont7" type="Polygon2D" parent="ontology" unique_id=2072809181]
+position = Vector2(-11.75, 114.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont8" type="Polygon2D" parent="ontology" unique_id=179114717]
+position = Vector2(12.25, 114.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="ont9" type="Polygon2D" parent="ontology" unique_id=1449668206]
+position = Vector2(0.25, 126.25001)
+scale = Vector2(12.25, 12.25)
+polygon = PackedVector2Array(0, -13, 1, -12, 0, -11, -1, -12)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=264968824]
+
+[node name="ScanArea" type="CollisionShape2D" parent="StaticBody2D" unique_id=1819795805]
+scale = Vector2(20, 20)
+shape = SubResource("CircleShape2D_vcw7r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375604297]
+modulate = Color(1.2742168, 1.1012864, 0.8789473, 1)
+position = Vector2(-1.9999999, -20)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_vcw7r")
+animation = &"idle"

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://7v51n8dajgsu"]
+
+[ext_resource type="Script" uid="uid://cduj58mm4vv8r" path="res://scripts/hitbox.gd" id="1_0vdsg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_08oyw"]
+radius = 8.0
+height = 16.0
+
+[node name="hitbox" type="Area2D" unique_id=1671941805]
+script = ExtResource("1_0vdsg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1776794990]
+shape = SubResource("CapsuleShape2D_08oyw")

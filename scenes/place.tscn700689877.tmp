@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6yplqscyikwy"]
+
+[ext_resource type="Script" uid="uid://bh6bg0was6bte" path="res://scripts/place.gd" id="1_k62pt"]
+
+[node name="place" type="Node2D" unique_id=1813227445]
+script = ExtResource("1_k62pt")
+
+[node name="ontology" type="Polygon2D" parent="." unique_id=1210479088]
+modulate = Color(0.9, 0.9, 0.9, 1)
+color = Color(0.19548303, 0.57678944, 0.19142392, 1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=646096594]
+visible = false
+collision_layer = 19
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=799809922]
+visible = false
+
+[node name="ScanArea" type="ShapeCast2D" parent="." unique_id=1656281235]
+visible = false
+target_position = Vector2(0, 0)

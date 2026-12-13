@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dp8egh6af45u5"]
+
+[ext_resource type="Script" uid="uid://cj83eq2yh3ctg" path="res://node_2d.gd" id="2_q6r6c"]
+[ext_resource type="Texture2D" uid="uid://c36pppg81vsdc" path="res://13d31873-226a-47af-bacc-09be060b2e98.png" id="3_kdubu"]
+[ext_resource type="Texture2D" uid="uid://dmlxhp36mnwib" path="res://b9616bc3-e767-4369-85c2-053da75cb3b2.png" id="4_d21ai"]
+
+[sub_resource type="TileSet" id="TileSet_vcw7r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcw7r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_d21ai")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kdubu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d21ai")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1543052998]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1186542415]
+tile_set = SubResource("TileSet_vcw7r")
+format = 2
+
+[node name="Bird" type="Node2D" parent="." unique_id=877439894]
+script = ExtResource("2_q6r6c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Bird" unique_id=1061279528]
+texture_filter = 1
+position = Vector2(150, 113)
+sprite_frames = SubResource("SpriteFrames_vcw7r")

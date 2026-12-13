@@ -1,0 +1,35 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d0hkclwgv0id6"]
+
+[ext_resource type="Texture2D" uid="uid://1y8bqw4tot5w" path="res://sprites/meeple_0000.png" id="1_ofs6r"]
+[ext_resource type="Texture2D" uid="uid://c5iw802a7d7hb" path="res://sprites/meeple_0004.png" id="2_5t0nu"]
+[ext_resource type="Texture2D" uid="uid://dg3v16w7p61tv" path="res://sprites/meeple_0002.png" id="3_5kiw2"]
+[ext_resource type="Texture2D" uid="uid://bvokwqivlvj33" path="res://sprites/meeple_0008.png" id="4_fsn88"]
+[ext_resource type="Texture2D" uid="uid://cy8m24tg6pjjj" path="res://sprites/meeple_0010.png" id="5_mpss7"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ofs6r")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("2_5t0nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5kiw2")
+}, {
+"duration": 0.5,
+"texture": ExtResource("4_fsn88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_mpss7")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]

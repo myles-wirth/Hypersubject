@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dp8egh6af45u5"]
+
+[ext_resource type="Script" uid="uid://cy7ldwvk5ksx3" path="res://main_scene.gd" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://e6xpqfcxlpn8" path="res://control.gd" id="2_gyfs4"]
+[ext_resource type="Script" uid="uid://y88fo1ssxwd" path="res://camera_2d.gd" id="3_gyfs4"]
+
+[node name="Scene" type="Node2D" unique_id=1543052998]
+script = ExtResource("1_2c62f")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1163229152]
+position = Vector2(580, 330)
+script = ExtResource("3_gyfs4")
+camera_speed = 7
+
+[node name="Control" type="Control" parent="Camera2D" unique_id=1455768097]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -580.0
+offset_top = -330.0
+offset_right = -357.0
+offset_bottom = -176.0
+script = ExtResource("2_gyfs4")
+
+[node name="Panel" type="Panel" parent="Camera2D/Control" unique_id=740848258]
+z_index = 4000
+layout_mode = 0
+offset_left = 865.0
+offset_top = 27.0
+offset_right = 1131.0
+offset_bottom = 618.0
+
+[node name="HumanPreview" type="AnimatedSprite2D" parent="Camera2D/Control/Panel" unique_id=140176559]
+position = Vector2(128, 88)
+
+[node name="PlacePreview" type="Polygon2D" parent="Camera2D/Control/Panel" unique_id=515675918]
+
+[node name="humans" type="Node" parent="." unique_id=118558561]
+
+[node name="places" type="Node" parent="." unique_id=148855427]

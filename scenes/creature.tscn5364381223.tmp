@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://jo5uc0ca0pc4"]
+
+[ext_resource type="Script" uid="uid://cw61m5mpu2ehe" path="res://scripts/creature.gd" id="1_7obff"]
+[ext_resource type="PackedScene" uid="uid://vy141i30gg41" path="res://modules/health.tscn" id="2_bvms0"]
+[ext_resource type="Script" uid="uid://cduj58mm4vv8r" path="res://scripts/hitbox.gd" id="3_rl551"]
+[ext_resource type="Script" uid="uid://bjyy4mp6hu05r" path="res://scripts/move.gd" id="4_ktm42"]
+[ext_resource type="Script" uid="uid://ttx14sey3j6f" path="res://scripts/sense.gd" id="5_2b8l4"]
+[ext_resource type="Texture2D" uid="uid://dmlxhp36mnwib" path="res://b9616bc3-e767-4369-85c2-053da75cb3b2.png" id="6_3c2ov"]
+[ext_resource type="Texture2D" uid="uid://c36pppg81vsdc" path="res://13d31873-226a-47af-bacc-09be060b2e98.png" id="7_ygqry"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vcw7r"]
+radius = 8.0
+height = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vcw7r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0s51c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_3c2ov")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ygqry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3c2ov")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="creature" type="Node2D" unique_id=187036442]
+script = ExtResource("1_7obff")
+speed = 1.5
+
+[node name="health" parent="." unique_id=43723512 instance=ExtResource("2_bvms0")]
+
+[node name="move" type="Node2D" parent="." unique_id=990602635]
+script = ExtResource("4_ktm42")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=164516644]
+script = ExtResource("3_rl551")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1312874019]
+shape = SubResource("CapsuleShape2D_vcw7r")
+
+[node name="sense" type="Area2D" parent="." unique_id=1815406087]
+script = ExtResource("5_2b8l4")
+sense_range = 1
+sense_increment = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sense" unique_id=1314830038]
+shape = SubResource("CircleShape2D_vcw7r")
+debug_color = Color(1, 0.31104964, 0.9755562, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1975668072]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_0s51c")
