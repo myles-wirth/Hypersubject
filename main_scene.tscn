@@ -177,7 +177,7 @@ text = "Toggle View All"
 script = ExtResource("7_66tet")
 
 [node name="Container5" type="Container" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=38479039]
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
 [node name="LabelTip" type="RichTextLabel" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=582746285]
@@ -185,10 +185,14 @@ custom_minimum_size = Vector2(0, 42)
 clip_contents = false
 layout_mode = 2
 offset_transform_enabled = true
+theme_override_constants/line_separation = 0
+theme_override_constants/paragraph_separation = 0
 theme_override_font_sizes/normal_font_size = 12
-theme_override_font_sizes/italics_font_size = 13
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
 bbcode_enabled = true
-text = "[i]Camera move:	WASD
+text = "[center][b]Camera Controls[/b][/center]
+[i]Move:	WASD
 Zoom: 	mouse wheel"
 fit_content = true
 scroll_active = false
@@ -207,7 +211,7 @@ split_offset = 10
 script = ExtResource("9_mo76n")
 
 [node name="Container3" type="Container" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=210719626]
-custom_minimum_size = Vector2(0, 10)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
 [node name="CenterContainer2" type="CenterContainer" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=878456719]
@@ -498,18 +502,18 @@ text = "Track"
 script = ExtResource("11_42l1d")
 
 [node name="Container2" type="Container" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=2004451624]
-custom_minimum_size = Vector2(0, 27)
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 
 [node name="LabelTip" type="RichTextLabel" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=670483896]
 custom_minimum_size = Vector2(0, 42)
 clip_contents = false
 layout_mode = 2
+theme_override_constants/line_separation = 5
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/italics_font_size = 13
 bbcode_enabled = true
 text = "[i]Select an idea node to interact.
-
 Right click to deselect.[/i]"
 scroll_active = false
 autowrap_mode = 0
