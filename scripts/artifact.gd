@@ -44,7 +44,7 @@ var is_communicating : bool = false
 var comm_counter : float = 0
 var comm_cooldown : float = 5
 var comm_partner
-var noise = 10
+var noise = 5
 var third_space = null
 
 #ontology
@@ -83,11 +83,16 @@ func _process(delta: float) -> void:
 	if age_counter > year_length:
 		birthday()
 		age_counter = 0
-	#if is_communicating != true: comm_counter += delta
-	#
-	#if comm_partner != null and comm_partner is Place and is_communicating == false:
-		#next_state = State.Communicate
-	#
+
+	if is_tracked:
+		ontology.modulate.a = 1
+	else: ontology.modulate.a = .9
+	
+	if third_space == null:
+		if is_tracked or focus:
+			ontology.set_visible(true)
+		else: ontology.set_visible(false)
+
 func color_check(color) -> bool:
 	if color.r8 > 200 and color.g8 < 30 and color.b8 < 30:
 		return true
@@ -250,10 +255,12 @@ func is_selected_object(selected_object):
 	if selected_object == self:
 		sprite_frame.set_visible(true)
 		ontology.set_visible(true)
+		focus = true
 	else: 
 		sprite_frame.set_visible(false)
 		if !is_communicating:
 			ontology.set_visible(false)
+		focus = false
 	pass
 #
 	

@@ -8,6 +8,8 @@ var artifacts
 
 @export var world_width = 10
 @export var world_height = 5
+var world_width_px
+var world_height_px
 @export var place_size = 100
 @export var human_count = 10
 var humans_counter = 0
@@ -20,6 +22,8 @@ var world_colors = [Color.GREEN,Color.BLUE, Color.ORANGE, Color.YELLOW, Color.PU
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	world_width_px = world_width*place_size 
+	world_height_px = world_height*place_size 
 	control = $CanvasLayer/Control
 	player = $player
 	places = $places
@@ -151,7 +155,7 @@ func get_pop():
 	return humans.get_child_count()
 	
 func get_artifact_count():
-	return humans.get_child_count()
+	return artifacts.get_child_count()
 
 func generate_name():
 	var consonants = ["", "b", "r", "l", "qu", "sh", "w", "t", "s", "p", "d", "g", "j", "k", "l", "z", "x", "ch", "v", "m", "n", "ch"]

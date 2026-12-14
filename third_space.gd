@@ -54,6 +54,7 @@ func _process(_delta: float) -> void:
 func speak(speaker, listener) -> Array:
 	var message_array = []
 	var noise = speaker.noise
+	if listener is Artifact: noise = 200
 	if speaker is Human:
 		for i in 9:
 			var value = speaker.ontology.get_child(i).color
@@ -109,6 +110,7 @@ func resolve_messages(message_array : Array):
 			if listener is Human:
 				transfer_rate = .03
 				if listener.ont_lock[index] == true: transfer_rate = 0
+				listener.imaginary[index] = null
 				listener_polygon = listener.find_child("ontology").get_child(index)
 				line_end = listener_polygon.global_position
 				
