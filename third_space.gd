@@ -28,7 +28,7 @@ func _ready() -> void:
 	message_sequence.shuffle()
 
 func _process(_delta: float) -> void:
-	if obj1 != null or obj2 != null:
+	if is_instance_valid(obj1) and is_instance_valid(obj2):
 		if obj1.is_tracked or obj1.focus or obj2.is_tracked or obj2.focus:
 			visualize = true
 			
@@ -107,7 +107,7 @@ func resolve_messages(message_array : Array):
 				line_start = speaker_polygon.global_position
 
 			if listener is Human:
-				transfer_rate = .01
+				transfer_rate = .03
 				if listener.ont_lock[index] == true: transfer_rate = 0
 				listener_polygon = listener.find_child("ontology").get_child(index)
 				line_end = listener_polygon.global_position

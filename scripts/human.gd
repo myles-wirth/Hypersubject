@@ -1,7 +1,11 @@
 extends Node2D
 class_name Human
 var class_name_str = "Human"
-var selfname
+
+#names
+var selfname : String
+var parent1 = null
+var parent2 = null
 
 #hookup
 var scan_area
@@ -19,6 +23,7 @@ var spr_adult = preload("res://sprites/human_adult.tres")
 var human_sounds = [ preload("res://sound/xylo1.mp3"), preload("res://sound/xylo2.mp3"), preload("res://sound/xylo3.mp3"), preload("res://sound/xylo4.mp3"), preload("res://sound/xylo5.mp3"), preload("res://sound/xylo6.mp3"), preload("res://sound/xylo7.mp3"), preload("res://sound/xylo8.mp3"), preload("res://sound/xylo9.mp3") ]
 var inscription_sounds = [preload("res://sound/inscribe1.mp3"),preload("res://sound/inscribe2.mp3")]
 var is_tracked : bool = false
+var track_locked = false
 var focus : bool = false
 
 #movement
@@ -49,7 +54,7 @@ var third_space = null
 
 #ontology
 var ontology
-@export var idea_chance = .005
+@export var idea_chance = .01
 var imaginary = [null,null,null,null,null,null,null,null,null]
 var ont_lock = [false,false,false,false,false,false,false,false,false]
 @export var creativity = .001
@@ -61,7 +66,7 @@ var age : int = 0
 var age_counter = 0
 var year_length = 10
 var is_baby : bool = false
-var child_chance = 10
+var child_chance = 20
 var child_cap = 3
 var death_chance = -50
 var artifact_chance = 2
@@ -75,14 +80,11 @@ func _ready() -> void:
 	personal_space = find_child("PersonalSpace")
 	sprite = find_child("AnimatedSprite2D")
 	sprite_frame = sprite.find_child("AnimatedSprite2D")
-
 	audio = find_child("AudioStreamPlayer")
 	ontology = find_child("ontology")
 	ontology.visible = false
 	build_ontology(ontology)
-	pass # Replace with function body.
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#if is_communicating: sprite.set_modulate(Color.RED)
 	#else: sprite.set_modulate(Color.WHITE)
@@ -174,9 +176,9 @@ func _process(delta: float) -> void:
 			next_state = State.Idle
 			new_idea(idea_chance)
 			if comm_counter > comm_cooldown:
-				var scan = scan_for_humans(scan_area)
+				var scan = scan_for_nearest_human_or_artifact()
 				if scan != null: 
-					var comm_target = scan.get_parent()
+					var comm_target = scan
 					if comm_target.is_communicating == false and comm_target != self:
 						comm_partner = comm_target
 						approach_partner.emit(comm_target,self)
@@ -245,7 +247,9 @@ func _process(delta: float) -> void:
 				third_space.queue_free()
 			else:
 				sprite.modulate += modulate.lerp(Color(.005,.005,.005,-.01), .995)
-				if sprite.modulate.a <= 0: queue_free()
+				if sprite.modulate.a <= 0: 
+					death.emit(self)
+					queue_free()
 		
 func random_direction():
 		var move_x = randi_range(-10,10)
@@ -301,12 +305,25 @@ func build_ontology_from_color_array(ontology_node,array):
 		ontology_node.get_child(i).set_color(color)
 	pass
 	
-func scan_for_humans(scan_area):
+func scan_for_humans():
+	var output = null
+	scan_area.set_enabled(true)
+	scan_area.force_shapecast_update()
+	var hits = scan_area.get_collision_count()
+	if hits > 1:
+		for i in hits:
+			var hit = scan_area.get_collider(i).get_owner()
+			if hit is Human and hit != self:
+				output = hit
+	scan_area.set_enabled(false)
+	return output
+	
+func scan_for_nearest_human_or_artifact():
 	var output = null
 	scan_area.set_enabled(true)
 	scan_area.force_shapecast_update()
 	if scan_area.get_collision_count() > 1:
-		output = scan_area.get_collider(1)
+		output = scan_area.get_collider(1).get_owner()
 	scan_area.set_enabled(false)
 	return output
 	
@@ -343,19 +360,25 @@ func adulthood():
 	spr_scale = .1
 	sprite.scale = Vector2(spr_scale,spr_scale)
 
-func new_idea(idea_chance):
+func new_idea(chance):
 	for i in imaginary.size():
 		var idea_roll = randi() % 1000
-		if idea_roll < idea_chance:
+		if idea_roll < chance:
 			var target_index = randi() % 8
 			var new_value = abstract_colors[randi() % abstract_colors.size()]
 			imaginary[target_index] = new_value
-			print(selfname, " had new idea: ", new_value, " index ", target_index)
+			#print(selfname, " had new idea: ", new_value, " index ", target_index)
 		
 func imagine():
 	for i in 9:
 		if imaginary[i] != null:
 			ontology.get_child(i).color = ontology.get_child(i).color.lerp(imaginary[i],creativity)
+	pass
+
+func force_artifact(index):
+	var idea = ontology.get_child(index).color
+	request_artifact.emit(self,idea)
+	audio.play_random_audio(inscription_sounds)
 	pass
 
 func birthday():
@@ -370,12 +393,13 @@ func birthday():
 	if age == 16:
 		adulthood()
 	if age >= 20 and age < 50:
-		var partner = scan_for_humans(scan_area)
+		var partner = scan_for_humans()
 		if partner != null:
-			if partner is Human and partner.get_parent().age >= 20:
+			if partner is Human and partner.age >= 20:
 				var child_roll = randi() % 100
+				#print(child_roll,"/",child_chance)
 				if child_roll < child_chance:
-					have_baby.emit(self)
+					have_baby.emit(self, partner)
 					print("BABY")
 	if age > 25:
 		var artifact_check = randi() % 100
@@ -395,18 +419,20 @@ func birthday():
 			if is_communicating == true:
 				death_chance = 100
 			else:
-				print("DEATH")
 				next_state = State.Death
+
+signal death(obj)
 
 func capture_check():
 	var total = ont_color_check()
 	if total > capture:
-		print(selfname, " has ", total, " red squares")
+		#print(selfname, " has ", total, " red squares")
 		capture = total
-		is_tracked = true
+		#is_tracked = true
 	if total < capture:
-		print(selfname, "lost red squares")
+		#print(selfname, " lost red squares")
 		capture = total
+		if total == 0 and track_locked == false: is_tracked = false
 
 func ont_color_check():
 	var count = 0

@@ -50,7 +50,6 @@ height = 1.0
 z_index = 1
 z_as_relative = false
 script = ExtResource("1_oxdja")
-idea_chance = 0.01
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375604297]
 position = Vector2(0, -20)

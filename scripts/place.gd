@@ -43,7 +43,19 @@ var place_sounds = [
 	preload("res://sound/birds6.mp3"),
 	preload("res://sound/birds7.mp3")
 	]
-
+var industrial_sounds = [
+	preload("res://sound/industrial1.mp3"),
+	preload("res://sound/industrial2.mp3"),
+	preload("res://sound/industrial3.mp3"),
+	preload("res://sound/industrial4.mp3"),
+	preload("res://sound/industrial5.mp3"),
+	preload("res://sound/industrial6.mp3"),
+	preload("res://sound/industrial7.mp3"),
+	preload("res://sound/industrial8.mp3"),
+	preload("res://sound/industrial9.mp3"),
+	preload("res://sound/industrial10.mp3"),
+	preload("res://sound/industrial11.mp3")
+]
 #state
 enum State {Dormant,Active}
 var current_state = 0
@@ -89,7 +101,11 @@ func _process(delta: float) -> void:
 				bodies_array = scan_for_bodies()
 				if bodies_array.size() > 0:
 					next_state = State.Active
-					audio.play_random_audio(place_sounds)
+					if place_polygon.color.g > place_polygon.color.r:
+						audio.play_random_audio(place_sounds)
+					if place_polygon.color.g < place_polygon.color.r:
+						audio.play_random_audio(industrial_sounds)
+					
 					#print("active (detected ", bodies_array.size(), ")")
 		State.Active:
 			if bodies_array.size() > 0:
@@ -117,9 +133,9 @@ func _process(delta: float) -> void:
 				next_state = State.Dormant
 
 signal request_third_space(self_id, comm_partner)
-
-func input_event():
-	print("input event")
+#
+#func input_event():
+	#print("input event")
 
 func scan_for_bodies():
 	var output = []

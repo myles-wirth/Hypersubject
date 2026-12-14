@@ -36,6 +36,7 @@ func _ready() -> void:
 	for i in (human_count):
 		var new_human = create_human(humans,Vector2((world_width*place_size)*.5,(world_height*place_size)*.5))
 		new_human.age = randi() % 50
+		new_human.age_counter = randf_range(0,9)
 		if new_human.age > 15:
 			new_human.adulthood()
 			new_human.build_ontology_from_color_array(new_human.ontology,world_colors)
@@ -91,11 +92,12 @@ func build_land(node):
 func create_human(parent_node, pos : Vector2):
 	var new_human = preload("res://scenes/human.tscn").instantiate()
 	new_human.position = pos
-	new_human.selfname = humans_counter
+	new_human.selfname = generate_name()
 	humans_counter += 1
 	new_human.have_baby.connect(human_born)
 	new_human.request_third_space.connect(create_third_space)
 	new_human.request_artifact.connect(create_artifact)
+	new_human.death.connect(human_dies)
 	parent_node.add_child(new_human)
 	control.new_selection.connect(new_human.is_selected_object)
 	new_human.set_name("human")
@@ -110,17 +112,30 @@ func create_human(parent_node, pos : Vector2):
 
 func create_artifact(creator,idea):
 	var new_artifact = preload("res://scenes/artifact.tscn").instantiate()
-	new_artifact.position = creator.position
+	new_artifact.position = creator.position + Vector2(20 * creator.facing, 10)
 	control.new_selection.connect(new_artifact.is_selected_object)
 	artifacts.add_child(new_artifact)
 	new_artifact.build_ontology(idea)
 	new_artifact.set_name("artifact")
 	pass
 
-func human_born(parent_human):
-	if humans.get_child_count() < population_cap:
-		create_human(humans,parent_human.position)
-	pass
+func human_born(parent_1,parent_2):
+	var new_human = create_human(humans,parent_1.position)
+	print(new_human.selfname, " was born to ", parent_1.selfname, " and ", parent_2.selfname)
+	new_human.parent1 = parent_1.selfname
+	new_human.parent2 = parent_2.selfname
+	adjust_birthrate()
+	
+func adjust_birthrate():
+	var pop = humans.get_child_count()
+	var new_birthrate = (-4.16*pop + 104.16)
+	for i in pop:
+		humans.get_child(i).child_chance = new_birthrate
+	print("birthrate set to ", new_birthrate )
+
+func human_dies(obj):
+	print(obj.selfname, " died")
+	adjust_birthrate()
 
 func create_third_space(obj1,obj2):
 	var third_space = preload("res://scenes/thirdspace.tscn").instantiate()
@@ -131,3 +146,17 @@ func create_third_space(obj1,obj2):
 	obj1.third_space = third_space
 	obj2.third_space = third_space
 	pass
+
+func get_pop():
+	return humans.get_child_count()
+	
+func get_artifact_count():
+	return humans.get_child_count()
+
+func generate_name():
+	var consonants = ["", "b", "r", "l", "qu", "sh", "w", "t", "s", "p", "d", "g", "j", "k", "l", "z", "x", "ch", "v", "m", "n", "ch"]
+	var vowels = [ "a", "e", "ee", "i", "o", "u", "y", "oo"]
+	var end_vowel = ["", "", "", "", "", "", "", "", "", "", "a", "i", "o", "u", "y" ]
+	var new_name = consonants.pick_random() + vowels.pick_random() + consonants.pick_random() + vowels.pick_random() + consonants.pick_random()
+	new_name = new_name[0].to_upper() + new_name.substr(1)
+	return new_name

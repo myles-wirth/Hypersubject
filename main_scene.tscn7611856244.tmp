@@ -1,0 +1,430 @@
+[gd_scene format=3 uid="uid://dp8egh6af45u5"]
+
+[ext_resource type="Script" uid="uid://cy7ldwvk5ksx3" path="res://main_scene.gd" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://e6xpqfcxlpn8" path="res://control.gd" id="2_gyfs4"]
+[ext_resource type="Script" uid="uid://y88fo1ssxwd" path="res://camera_2d.gd" id="3_gyfs4"]
+[ext_resource type="Script" uid="uid://dvap664k6lvai" path="res://player.gd" id="3_nfk4m"]
+[ext_resource type="Script" uid="uid://dcii2mxv8opoy" path="res://hyperobject.gd" id="4_2jcla"]
+[ext_resource type="Texture2D" uid="uid://1y8bqw4tot5w" path="res://sprites/meeple_0000.png" id="4_d5x1h"]
+[ext_resource type="Texture2D" uid="uid://c36pppg81vsdc" path="res://13d31873-226a-47af-bacc-09be060b2e98.png" id="5_8mm7a"]
+[ext_resource type="Script" uid="uid://ldubm2hrk40l" path="res://menu_frame.gd" id="5_wr18j"]
+[ext_resource type="Script" uid="uid://iknq5gdaufqu" path="res://track_all.gd" id="7_66tet"]
+[ext_resource type="Script" uid="uid://bstxqx0r0yley" path="res://main_menu.gd" id="7_m35m6"]
+[ext_resource type="AudioStream" uid="uid://dlcmcl3hit8t5" path="res://sound/wood1.mp3" id="7_nfk4m"]
+[ext_resource type="Texture2D" uid="uid://cvt2yhf7scn71" path="res://meeple.png" id="8_7ycvg"]
+[ext_resource type="Script" uid="uid://bp524caliboc3" path="res://human_menu.gd" id="9_mo76n"]
+[ext_resource type="Script" uid="uid://bxoqy6007f46u" path="res://toggle_tracking.gd" id="11_42l1d"]
+[ext_resource type="Script" uid="uid://bfxa0mhsyvdvq" path="res://scripts/object_audio.gd" id="11_qwutr"]
+[ext_resource type="Script" uid="uid://btrdami8lj4p5" path="res://hyperobject_target.gd" id="12_42l1d"]
+
+[node name="Scene" type="Node2D" unique_id=1543052998]
+script = ExtResource("1_2c62f")
+human_count = 20
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1163229152]
+position = Vector2(580, 330)
+limit_enabled = false
+limit_left = 0
+drag_left_margin = 0.96
+drag_top_margin = 0.93
+drag_right_margin = 0.93
+drag_bottom_margin = 0.93
+editor_draw_screen = false
+script = ExtResource("3_gyfs4")
+camera_speed = 7
+
+[node name="player" type="Node" parent="." unique_id=300347084]
+script = ExtResource("3_nfk4m")
+
+[node name="ont" type="Polygon2D" parent="player" unique_id=940758902]
+z_index = 900
+position = Vector2(2, 2)
+rotation = 0.7853982
+scale = Vector2(8, 8)
+color = Color(1, 0.043137256, 0, 1)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+script = ExtResource("4_2jcla")
+
+[node name="ont_flash" type="Polygon2D" parent="player/ont" unique_id=1633482168]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+
+[node name="humans" type="Node" parent="." unique_id=118558561]
+
+[node name="places" type="Node" parent="." unique_id=148855427]
+
+[node name="artifacts" type="Node" parent="." unique_id=2027774895]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=454723743]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1455768097]
+layout_mode = 3
+anchor_left = 0.5
+anchor_top = 0.503
+anchor_right = 0.5
+anchor_bottom = 0.503
+offset_left = -576.0
+offset_top = -325.944
+offset_right = 577.0
+offset_bottom = 326.056
+script = ExtResource("2_gyfs4")
+
+[node name="MenuFrame" type="Panel" parent="CanvasLayer/Control" unique_id=740848258]
+z_index = 4000
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.1
+anchor_right = 1.0
+anchor_bottom = 0.95
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+script = ExtResource("5_wr18j")
+
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/Control/MenuFrame" unique_id=701262975]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+
+[node name="MainMenu" type="VSplitContainer" parent="CanvasLayer/Control/MenuFrame/Margin" unique_id=693301686]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+split_offsets = PackedInt32Array(140, 163, 163, 186, 217)
+dragging_enabled = false
+dragger_visibility = 2
+split_offset = 140
+script = ExtResource("7_m35m6")
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=782585275]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu/CenterContainer" unique_id=590858727]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = 0.7853982
+mouse_filter = 1
+color = Color(1, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=1903644900]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Test"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=75133428]
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu/AspectRatioContainer" unique_id=560661085]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4_d5x1h")
+expand_mode = 4
+stretch_mode = 4
+flip_h = true
+
+[node name="LabelPop" type="Label" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=1143420940]
+layout_mode = 2
+
+[node name="ButtonTrackAll" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=187379362]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 1
+toggle_mode = true
+text = "Track All"
+icon = ExtResource("5_8mm7a")
+script = ExtResource("7_66tet")
+
+[node name="toggle_reach_view" type="CheckButton" parent="CanvasLayer/Control/MenuFrame/Margin/MainMenu" unique_id=1275419459]
+layout_mode = 2
+mouse_filter = 1
+text = "View Reach"
+script = ExtResource("11_42l1d")
+
+[node name="HumanMenu" type="VSplitContainer" parent="CanvasLayer/Control/MenuFrame/Margin" unique_id=1463323009]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 0
+split_offsets = PackedInt32Array(68, 178, 202, 225, 248, 279)
+dragging_enabled = false
+dragger_visibility = 2
+split_offset = 68
+script = ExtResource("9_mo76n")
+
+[node name="CenterContainer2" type="CenterContainer" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=878456719]
+propagate_maximum_size = false
+layout_mode = 2
+
+[node name="ontology" type="GridContainer" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2" unique_id=1618786073]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+tooltip_text = "sgfh"
+columns = 3
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=937005758]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect" unique_id=1416988984]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="SelectOnt1" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect" unique_id=1009990298]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=302762154]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect2" unique_id=2146302298]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select2" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect2" unique_id=1076528380]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="ColorRect3" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=1030606789]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect3" unique_id=2141051514]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect3" unique_id=146632549]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="ColorRect4" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=1648182249]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect4" unique_id=1087044721]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect4" unique_id=292992823]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="ColorRect5" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=1313849030]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect5" unique_id=1278106359]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect5" unique_id=1349805911]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="ColorRect6" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=1736380979]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect6" unique_id=238026876]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect6" unique_id=1138517642]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="ColorRect7" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=1309907515]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect7" unique_id=1388147407]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect7" unique_id=909065235]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="ColorRect8" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=1336215980]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect8" unique_id=1689156048]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect8" unique_id=7765489]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="ColorRect9" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology" unique_id=1673491996]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Value" type="ColorRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect9" unique_id=213465273]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+mouse_filter = 1
+
+[node name="Select" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect9" unique_id=1572628171]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 1
+flat = true
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=310686444]
+custom_minimum_size = Vector2(0, 100)
+propagate_maximum_size = false
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer" unique_id=2102404349]
+custom_minimum_size = Vector2(100, 110)
+layout_mode = 2
+texture = ExtResource("8_7ycvg")
+expand_mode = 2
+flip_h = true
+
+[node name="LabelName" type="RichTextLabel" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=685960996]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 1
+bbcode_enabled = true
+text = "Human"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelParents" type="Label" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=36694786]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="LabelAge" type="Label" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=1636554952]
+layout_mode = 2
+
+[node name="ToggleTracking" type="CheckButton" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=889813404]
+layout_mode = 2
+mouse_filter = 1
+text = "Track"
+script = ExtResource("11_42l1d")
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" unique_id=1599983778]
+layout_mode = 2
+text = "Inscribe Idea"
+
+[node name="HyperobjectTarget" type="Control" parent="CanvasLayer/Control/MenuFrame" unique_id=1179707258]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -133.0
+offset_right = 133.0
+offset_bottom = 40.0
+script = ExtResource("12_42l1d")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/Control" unique_id=371110263]
+stream = ExtResource("7_nfk4m")
+max_polyphony = 2
+script = ExtResource("11_qwutr")
+
+[node name="MouseRay" type="RayCast2D" parent="." unique_id=1259919613]
+visible = false
+
+[connection signal="pressed" from="CanvasLayer/Control/MenuFrame/Margin/MainMenu/ButtonTrackAll" to="player" method="_on_button_track_all_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/CenterContainer2/ontology/ColorRect/SelectOnt1" to="CanvasLayer/Control/MenuFrame/Margin/HumanMenu" method="_on_select_ont_1_pressed"]
+[connection signal="toggled" from="CanvasLayer/Control/MenuFrame/Margin/HumanMenu/ToggleTracking" to="player" method="_on_toggle_tracking_toggled"]
